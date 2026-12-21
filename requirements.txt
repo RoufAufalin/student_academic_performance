@@ -7,3 +7,4 @@ joblib==1.5.1
 streamlit==1.65.0
 psycopg2==2.9.13
 python-dotenv==1.2.4
+sqlalchemy==2.0.43

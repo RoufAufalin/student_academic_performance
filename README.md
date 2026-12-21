@@ -56,6 +56,88 @@ Proyek ini memanfaatkan data mahasiswa untuk melakukan analisis eksploratif, mem
 
 ---
 
+### Persiapan
+
+#### Sumber Dataset
+
+Dataset yang digunakan dalam proyek ini disediakan oleh Dicoding melalui repository berikut:
+
+- Repository: https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance
+- Nama dataset: Predict Students' Dropout and Academic Success.
+
+#### Environment
+
+Proyek ini dikembangkan menggunakan Python 3.9.25 dan Conda sebagai pengelola environment.
+
+Berikut langkah untuk menyiapkan environment proyek.
+
+**1. Membuat Conda environment**
+
+```bash
+conda create -n student-dropout python=3.9 -y
+```
+
+**2. Mengaktifkan environment**
+
+```bash
+conda activate student-dropout
+```
+
+**3. Memastikan versi Python**
+
+```bash
+python --version
+```
+
+**4. Menginstal dependensi**
+
+Pastikan terminal berada di direktori utama proyek yang memiliki file `requirements.txt`, kemudian jalankan:
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Konfigurasi Database Supabase
+
+Proyek ini menggunakan PostgreSQL dari Supabase untuk menyimpan dan mengakses data. Proses koneksi database menggunakan environment variable `DATABASE_URL` agar kredensial tidak ditulis langsung di dalam source code.
+
+Untuk menyiapkan koneksi:
+
+1. Buat file `.env` pada direktori utama proyek.
+2. Tambahkan environment variable berikut:
+
+   ```env
+   DATABASE_URL=postgresql://username:password@host:port/database
+   ```
+
+3. Ganti nilai tersebut menggunakan connection string PostgreSQL dari pengaturan database Supabase.
+4. Pastikan package `python-dotenv` dan `SQLAlchemy` telah terinstal sesuai `requirements.txt`.
+5. Pastikan file `.env` tidak disertakan dalam repository atau dibagikan karena berisi informasi koneksi database.
+
+Sebagai panduan konfigurasi, proyek menyediakan file `.env.example` tanpa kredensial asli. Salin file tersebut menjadi `.env`, kemudian isi dengan konfigurasi database milik masing-masing pengguna.
+
+#### Konfigurasi Tambahan
+
+Sebelum menjalankan proyek, pastikan beberapa file dan konfigurasi berikut tersedia:
+
+- File `requirements.txt` berisi seluruh library yang dibutuhkan untuk menjalankan proyek.
+- File model `model/logistic_regression_model.joblib` tersedia agar prototype Streamlit dapat melakukan prediksi.
+- File database Metabase `metabase.db.mv.db` tersedia untuk menjalankan business dashboard secara lokal.
+- Docker Desktop telah terinstal dan berjalan apabila ingin menjalankan dashboard Metabase secara lokal.
+- Koneksi PostgreSQL Supabase yang digunakan oleh dashboard masih aktif dan dapat diakses.
+
+Struktur file utama proyek:
+
+```text
+project/
+├── app.py
+├── requirements.txt
+├── model/
+│   └── logistic_regression_model.joblib
+├── metabase.db.mv.db
+└── README.md
+```
+
 ## Data Understanding
 
 Dataset yang digunakan dalam proyek ini disediakan oleh Dicoding melalui repository:
@@ -169,6 +251,10 @@ Dashboard dibuat menggunakan Metabase dan dijalankan melalui Docker.
    ```
 
 7. Login menggunakan informasi akun reviewer yang telah disediakan.
+
+**Akses Login Dashboard**
+email: root123@gmail.com
+password: root123
 
 **Catatan:**
 
